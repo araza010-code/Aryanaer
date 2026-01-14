@@ -1,0 +1,356 @@
+/* Text aligning, og ulike forskjellige tekst størrelser For FORSIDEN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1.5;
+    color: #000000;
+}
+
+/* === Header / Navigation (used on PortofolioNettside.html, AboutMe.html, Projects.html) === */
+/* Navigation Header farge, her er alt stylingingen til nettsiden   DETTE ER FOR FORSIDEN*/
+header {
+    background-color: #2f2f2f;
+    padding: 0%;
+    border: 2px solid #2f2f2f;
+    position: relative;
+}
+.logo{
+    width: 20%;
+    border: 2px solid #030303d8;
+}
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 92%;
+}       
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 90px;
+}
+
+nav ul li {
+    margin: 0;
+    padding: 10px;
+}
+
+nav ul li a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+.bakgrunnsbilde {
+    width: 100%;
+    display: block;
+    margin: 1 auto;
+}
+
+/* === About page: video player and related styles (used in AboutMe.html) === */
+.about-page .video-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 120px);
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.about-page .about-video,
+.about-page video {
+    width: 80%;
+    max-width: 1000px;
+    height: auto;
+    display: block;
+    z-index: 10;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* General video container styles for pages that don't use .about-page class */
+.video-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.video-container video {
+    width: 95%;
+    max-width: 1000px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* Use BlackBackground.jpg behind the video */
+.video-container {
+    background-image: url('BlackBackground.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 20px;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2.5rem 1rem;
+}
+
+/* Use BlackBackground.jpg as the background behind the video */
+.about-page .video-section {
+    background-image: url('BlackBackground.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.white-box {
+    position: absolute;
+    width: 700px;
+    height: 850px;
+    background-color: white;
+    top: 50%;
+    border-radius: 5vh;
+
+    left: 50%;
+    transform: translate(4%, -52%);
+
+
+
+}
+
+
+.center-PenguinWithoutEyes {
+    position: absolute;
+    width: 170px;
+    height: auto;
+    top: -4%;
+    left: -1%;
+    transform: translateY(-50%);
+
+}
+
+.Profilepic{
+    margin-top: -100vh;
+   width: 32vh;
+   display: flex;
+   margin-left: 20vh;
+   border-radius: 50%;
+box-shadow: 0 0 20px rgb(255, 255, 255);
+
+}
+
+
+.white-box h1 {
+    margin-left: 20vh;
+    margin-top: 3vh;
+    font-size: 2vh;
+    font-family:  'Times New Roman', Times, serif;
+    color: rgba(0, 26, 255, 0.89);
+}
+
+.white-box p{
+
+    font-size: 1.1vh;
+    font-weight: bold;
+    margin-left: 7vh;
+border-radius: ;
+    
+}
+
+.image-container h1{
+    color: rgb(255, 255, 255);
+    font-size: 6vh;
+    margin-left: 100vh;
+    margin-top: -28vh;
+}
+
+
+ /* Container for all preview images */
+.project-previews {
+    position: absolute;
+    top: 250px; /* <--- THIS IS THE VALUE WE NEED TO CHANGE */
+    left: 200px; 
+    z-index: 5; 
+}
+
+/* Make preview images interactive */
+.preview-img {
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    border-radius: 8px;
+    max-width: 320px;
+    margin: 0.5rem;
+    display: inline-block;
+}
+.preview-img:hover,
+.preview-img:focus {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* Lightbox styles */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.85);
+    z-index: 99999;
+    padding: 2rem;
+}
+.lightbox-image {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.lightbox-caption {
+    color: #fff;
+    margin-top: 0.75rem;
+    text-align: center;
+}
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 2.25rem;
+    color: #fff;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+
+/* General Styling & Background */
+body {
+
+    overflow: hidden; 
+}
+
+/* Contact page specific styles: center penguin and shared accent color */
+:root {
+    --accent-color: #2f2f2f;
+    --accent-text: #ffffff;
+}
+
+.contact-page header {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.contact-page .center-penguin {
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.contact-page .logo {
+    width: 140px;
+    display: block;
+    margin: 0 auto;
+    border: none;
+}
+
+.contact-page .main-nav {
+    display: flex;
+    justify-content: center;
+    background-color: var(--accent-color);
+}
+
+.contact-page .main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    padding: 8px 0;
+    margin: 0;
+}
+
+.contact-page .main-nav a {
+    color: var(--accent-text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-page .white-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: auto;
+    padding: 2rem;
+    background-color: var(--accent-color);
+    color: var(--accent-text);
+    border-radius: 5vh;
+}
+
+.contact-page .white-box h1 {
+    margin: 0 0 1rem 0;
+    font-size: 2rem;
+    text-align: center;
+}
+
+/* Fixed bottom contact bar */
+.bottom-bar {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 56px;
+    background: #000000;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    gap: 12px;
+    z-index: 9999;
+}
+
+/* Prevent page content from being hidden behind the fixed bar */
+body {
+    padding-bottom: 56px;
+}
+
+.contact-page .placeholder-text {
+    text-align: center;
+    color: var(--accent-text);
+    opacity: 0.95;
+}
+
+/* Override: center the white box on Contact page and use white background */
+.contact-page .white-box {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    padding: 2rem;
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+/* Site-wide background image (covers entire website) */
+html, body {
+    height: 100%;
+}
+
+body {
+    background-image: url('BlackBackground.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
